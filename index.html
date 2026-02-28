@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>WHAT'S THIS ABOUT? ENTER TO FIND OUT!</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  background:black;
+  color:#00ffcc;
+  font-family:'Press Start 2P', cursive;
+  overflow:hidden;
+  text-align:center;
+}
+
+/* STARS */
+.stars{
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:#00ffcc;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:0.2;}
+  to{opacity:1;}
+}
+
+/* SCREENS */
+.screen{
+  display:none;
+  height:100vh;
+  padding-top:50px;
+}
+
+button{
+  background:black;
+  border:3px solid #00ffcc;
+  color:#00ffcc;
+  padding:10px;
+  margin:10px;
+  font-family:'Press Start 2P';
+  cursor:pointer;
+}
+button:hover{
+  background:#00ffcc;
+  color:black;
+}
+
+img{
+  width:160px;
+  border:3px solid #00ffcc;
+  margin:10px;
+}
+
+/* Dialogue */
+.dialogue{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  background:rgba(0,0,0,0.9);
+  padding:20px;
+  border-top:3px solid #00ffcc;
+}
+
+/* Cake */
+.cake{
+  font-size:80px;
+  animation:float 2s infinite alternate;
+}
+@keyframes float{
+  from{transform:translateY(0px);}
+  to{transform:translateY(-10px);}
+}
+
+/* Mini Game Box */
+#gameArea{
+  position:relative;
+  height:300px;
+  border:3px solid #00ffcc;
+  margin:auto;
+  width:70%;
+}
+#glitchOrb{
+  width:30px;
+  height:30px;
+  background:#00ffcc;
+  position:absolute;
+  border-radius:50%;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="8bit.mp3" type="audio/mpeg">
+</audio>
+
+<div class="stars" id="stars"></div>
+
+<!-- START -->
+<div id="start" class="screen" style="display:block;">
+<h1>BOOTING SYSTEM...</h1>
+<p>Player Detected: Dibboraj Roy</p>
+<p>Level: 18</p>
+<p>Level Status: Just leveled up</p>
+<button onclick="show('map')">▶ START GAME</button>
+</div>
+
+<!-- MAP -->
+<div id="map" class="screen">
+<h2>THE MAP</h2>
+<button onclick="show('stats')">📊 1.Stats</button>
+<button onclick="show('minigame'); startGame();">🎮 2.ENTER THE GAME!</button>
+<button onclick="show('memory1')">3.JUST CLICK IT</button>
+<button onclick="show('gift')">🎁 4.CLAIM YOUR GIFT</button>
+<button onclick="show('secret')">5.Can you guess the code?</button>
+</div>
+
+<!-- STATS -->
+<div id="stats" class="screen">
+<h2>PLAYER PROFILE</h2>
+<p>Name: Dibboraj Roy</p>
+<p>Level: 18</p>
+<p>Title: The Dr.Dopamin</p>
+<p>Charm: 99999999999+</p>
+<p>Luck: Suspecious </p>
+<p>Special Skill: Making me smile(sometimes opposite but rarely)</p>
+<button onclick="show('map')">⬅ Back</button>
+</div>
+
+
+<!-- MINI GAME -->
+<div id="minigame" class="screen">
+<h2>🎮 Bday game! Let's see how fast your hand is: Catch the Glitch</h2>
+
+<p>Catch the glitch 1 times before time runs out!</p>
+<p>Time: <span id="timer">45</span></p>
+<p>Score: <span id="score">0</span>/1</p>
+
+<div id="gameArea">
+  <div id="glitchOrb"></div>
+</div>
+
+<p id="gameMessage"></p>
+<button id="retryBtn" onclick="startGame()" style="display:none;">Retry</button>
+<button onclick="show('map')">⬅ Back</button>
+</div>
+
+<!-- MEMORY 1 -->
+<div id="memory1" class="screen">
+<h2>WISHING TIMEEE</h2>
+<img src="photo1.jpg"style="width:300px;">
+<div class="dialogue">
+<p>HAPPY BIRTHDAYYYYYYYY MR.DOPAMIN!!!!</p>
+<button onclick="show('memory2')">Next</button>
+</div>
+</div>
+
+<!-- MEMORY 2 -->
+<div id="memory2" class="screen">
+<h2>I wish we can have more of your smile...</h2>
+<img src="photo2.jpg"style="width:350px;">
+<div class="dialogue">
+<p>May all your sadness fade away, and may you always smile brighter like this!</p>
+<button onclick="show('memory3')">Next</button>
+</div>
+</div>
+
+<!-- MEMORY 3 -->
+<div id="memory3" class="screen">
+<h2>How can someone be this cute!😭</h2>
+<img src="photo3.jpg"style="width: 200px;">
+<div class="dialogue">
+<p>The prev pic was my fav but sorry I have to switch to this pic.Too cute to be true!  😭 </p>
+<button onclick="show('map')">Return to Map</button>
+</div>
+</div>
+
+<!-- GIFT -->
+<div id="gift" class="screen">
+<h2>🎁 Gift Room</h2>
+<div class="cake">🎂</div>
+<p>Blow the candles...</p>
+<button onclick="celebrate()">Blow Candles</button>
+<p id="giftMessage"></p>
+<br>
+<button onclick="show('map')">⬅ Back</button>
+</div>
+
+<!-- SECRET -->
+<div id="secret" class="screen">
+<h2>🔒 Enter Secret Code</h2>
+<input type="text" id="codeInput">
+<button onclick="unlock()">Unlock</button>
+<p id="secretMsg"></p>
+<br>
+<button onclick="show('map')">⬅ Back</button>
+</div>
+
+<script>
+/* STAR GENERATOR */
+for(let i=0;i<120;i++){
+  let star=document.createElement("div");
+  star.classList.add("star");
+  star.style.left=Math.random()*100+"vw";
+  star.style.top=Math.random()*100+"vh";
+  star.style.animationDuration=(Math.random()*3+1)+"s";
+  document.getElementById("stars").appendChild(star);
+}
+
+function show(id){
+  let screens=document.getElementsByClassName("screen");
+  for(let i=0;i<screens.length;i++){
+    screens[i].style.display="none";
+  }
+  document.getElementById(id).style.display="block";
+}
+
+/* MINI GAME LOGIC */
+let score=0;
+let timeLeft=45;
+let gameInterval;
+let timerInterval;
+let secretTarget=1;
+
+function startGame(){
+  score=0;
+  timeLeft=45;
+  document.getElementById("score").innerText=score;
+  document.getElementById("timer").innerText=timeLeft;
+  document.getElementById("gameMessage").innerText="";
+  document.getElementById("retryBtn").style.display="none";
+
+  moveOrb();
+  gameInterval=setInterval(moveOrb,700);
+
+  timerInterval=setInterval(function(){
+    timeLeft--;
+    document.getElementById("timer").innerText=timeLeft;
+    if(timeLeft<=0){
+      endGame();
+    }
+  },1000);
+}
+
+function moveOrb(){
+  let orb=document.getElementById("glitchOrb");
+  let area=document.getElementById("gameArea");
+  let maxX=area.clientWidth-30;
+  let maxY=area.clientHeight-30;
+  orb.style.left=Math.random()*maxX+"px";
+  orb.style.top=Math.random()*maxY+"px";
+}
+
+document.getElementById("glitchOrb").onclick=function(){
+  score++;
+  document.getElementById("score").innerText=score;
+  if(score>=secretTarget){
+    winGame();
+  }
+};
+
+function winGame(){
+  clearInterval(gameInterval);
+  clearInterval(timerInterval);
+  document.getElementById("gameMessage").innerText=
+  "Victory. LEVEL 18 UNLOCKED! WELCOME TO ADULTHOOD!";
+}
+
+function endGame(){
+  clearInterval(gameInterval);
+  clearInterval(timerInterval);
+  if(score<secretTarget){
+    document.getElementById("gameMessage").innerText="Sedge... you've lost the game.";
+    document.getElementById("retryBtn").style.display="inline-block";
+  }
+}
+
+/* GIFT */
+function celebrate(){
+  document.getElementById("giftMessage").innerText=
+  "Happy Birthday DIBBO!!!!!. May Level 18 be your best one yet.";
+}
+
+/* SECRET */
+function unlock(){
+  let code=document.getElementById("codeInput").value;
+  if(code==="drc8h11no2"){
+    document.getElementById("secretMsg").innerText=
+    " The owner wants to let you know that, you matter more than you know. She also wishes you a very happy life on the days that are yet to come ! She also hopes all of your sadness to fade and you to become happier than ever before...";
+  }else{
+    document.getElementById("secretMsg").innerText="Incorrect Code.";
+  }
+}
+</script>
+
+</body>
+</html>
